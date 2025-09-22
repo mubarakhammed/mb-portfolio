@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="mediaqueries.css" />
+</head>
+
+<body>
+  <canvas id="matrix-canvas"></canvas>
+  <nav id="desktop-nav">
+    <div class="logo">Mubarak Hammed</div>
+    <div>
+      <ul class="nav-links">
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+  <nav id="hamburger-nav">
+    <div class="logo">Mubarak Hammed</div>
+    <div class="hamburger-menu">
+      <div class="hamburger-icon" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="menu-links">
+        <li><a href="#experience" onclick="toggleMenu()">Experience</a></li>
+        <li><a href="#projects" onclick="toggleMenu()">Projects</a></li>
+        <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
+      </div>
+    </div>
+  </nav>
+  <section id="profile">
+    <div class="section__pic-container animate-scale delay-300">
+      <img src="./assets/profile-pic.jpeg" alt="Mubarak Hammed profile picture" />
+    </div>
+    <div class="section__text">
+      <p class="section__text__p1 animate-fade-up delay-100">Hello, I'm</p>
+      <h1 class="title animate-slide-left delay-200">Mubarak Hammed</h1>
+      <p class="section__text__p2 animate-slide-right delay-300">Software Engineer</p>
+      <div class="tech-stack animate-fade-up delay-500">
+        <span class="tech-item animate-tech-stack delay-600">Rust</span>
+        <span class="tech-separator">|</span>
+        <span class="tech-item animate-tech-stack delay-700">Java</span>
+        <span class="tech-separator">|</span>
+        <span class="tech-item animate-tech-stack delay-800">Dart</span>
+        <span class="tech-separator">|</span>
+        <span class="tech-item animate-tech-stack delay-900">Flutter</span>
+        <span class="tech-separator">|</span>
+        <span class="tech-item animate-tech-stack delay-1000">Springboot</span>
+        <span class="tech-separator">|</span>
+        <span class="tech-item animate-tech-stack delay-1100">Temenos Transact</span>
+        <span class="tech-separator">|</span>
+        <span class="tech-item animate-tech-stack delay-1200">Advanced System Design</span>
+      </div>
+      <div class="profile-description animate-fade-up delay-1300">
+        <p>I am a versatile and creative software engineer with over five years of experience developing robust,
+          scalable
+          solutions across transportation, healthcare, and fintech industries. As a certified mobile app developer
+          specializing in Flutter, I excel at building cross-platform applications for Android, iOS, Web, Linux, Mac,
+          and Windows with clean, maintainable Dart code and strong focus on clean architecture, UI/UX implementation,
+          API integration, and database management. Additionally, I leverage Rust for system-level programming and
+          high-performance applications, utilizing its performance and memory safety benefits. As a certified Temenos
+          Transact Technical/Business Consultant with over 3 years of expertise in core banking applications, I bring
+          comprehensive experience from leading global technology companies to deliver enterprise-level financial
+          solutions.</p>
+      </div>
+      <div class="btn-container animate-fade-up delay-1400">
+        <a href="./assets/resume-example.pdf" target="_blank" class="sleek-link">
+          <svg class="link-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z" />
+          </svg>
+          <span>Download CV</span>
+        </a>
+        <a href="#contact" class="sleek-link">
+          <svg class="link-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M20,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6C22,4.89 21.1,4 20,4M20,8L12,13L4,8V6L12,11L20,6V8Z" />
+          </svg>
+          <span>Contact Info</span>
+        </a>
+        <a href="https://www.linkedin.com/in/mubarak-h-a70aa517b" target="_blank" class="sleek-link">
+          <svg class="link-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M19,3A2,2 0 0,1 21,5V19A2,2 0 0,1 19,21H5A2,2 0 0,1 3,19V5A2,2 0 0,1 5,3H19M18.5,18.5V13.2A3.26,3.26 0 0,0 15.24,9.94C14.39,9.94 13.4,10.46 12.92,11.24V10.13H10.13V18.5H12.92V13.57C12.92,12.8 13.54,12.17 14.31,12.17A1.4,1.4 0 0,1 15.71,13.57V18.5H18.5M6.88,8.56A1.68,1.68 0 0,0 8.56,6.88C8.56,5.95 7.81,5.19 6.88,5.19A1.69,1.69 0 0,0 5.19,6.88C5.19,7.81 5.95,8.56 6.88,8.56M8.27,18.5V10.13H5.5V18.5H8.27Z" />
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+        <a href="https://github.com/mubarakhammed" target="_blank" class="sleek-link">
+          <svg class="link-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z" />
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+
+      <!-- Smart Experience Button -->
+      <div class="experience-cta animate-fade-up delay-1600">
+        <a href="#experience" class="glow-button">
+          <span class="button-text">See My Experience</span>
+          <svg class="button-arrow" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12,4L10.59,5.41L16.17,11H4V13H16.17L10.59,18.59L12,20L20,12L12,4Z" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section id="experience">
+    <p class="section__text__p1">Explore My</p>
+    <h1 class="title">Experience</h1>
+    <div class="experience-details-container">
+      <div class="experience-grid">
+        <div class="experience-card">
+          <div class="card-header">
+            <div class="card-icon mobile-icon">📱</div>
+            <h2 class="experience-sub-title">Mobile App Development</h2>
+          </div>
+          <div class="skills-grid">
+            <div class="skill-item">
+              <div class="skill-indicator expert"></div>
+              <div class="skill-info">
+                <h3>Flutter</h3>
+                <p>Expert</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-indicator expert"></div>
+              <div class="skill-info">
+                <h3>Dart</h3>
+                <p>Expert</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-indicator intermediate"></div>
+              <div class="skill-info">
+                <h3>Android Native</h3>
+                <p>Intermediate</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-indicator intermediate"></div>
+              <div class="skill-info">
+                <h3>iOS Development</h3>
+                <p>Intermediate</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-indicator expert"></div>
+              <div class="skill-info">
+                <h3>State Management</h3>
+                <p>Expert</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-indicator advanced"></div>
+              <div class="skill-info">
+                <h3>Firebase</h3>
+                <p>Advanced</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="experience-card">
+          <div class="card-header">
+            <div class="card-icon backend-icon">⚙️</div>
+            <h2 class="experience-sub-title">Backend Development</h2>
+          </div>
+          <div class="skills-grid">
+            <div class="skill-item">
+              <div class="skill-indicator expert"></div>
+              <div class="skill-info">
+                <h3>Java</h3>
+                <p>Expert</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-indicator expert"></div>
+              <div class="skill-info">
+                <h3>Spring Boot</h3>
+                <p>Expert</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-indicator advanced"></div>
+              <div class="skill-info">
+                <h3>Node.js</h3>
+                <p>Advanced</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-indicator advanced"></div>
+              <div class="skill-info">
+                <h3>PostgreSQL</h3>
+                <p>Advanced</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-indicator expert"></div>
+              <div class="skill-info">
+                <h3>REST APIs</h3>
+                <p>Expert</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-indicator advanced"></div>
+              <div class="skill-info">
+                <h3>Microservices</h3>
+                <p>Advanced</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="experience-card">
+          <div class="card-header">
+            <div class="card-icon system-icon">🔧</div>
+            <h2 class="experience-sub-title">Core/System Programming</h2>
+          </div>
+          <div class="skills-grid">
+            <div class="skill-item">
+              <div class="skill-indicator advanced"></div>
+              <div class="skill-info">
+                <h3>Rust</h3>
+                <p>Advanced</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-indicator expert"></div>
+              <div class="skill-info">
+                <h3>System Design</h3>
+                <p>Expert</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-indicator advanced"></div>
+              <div class="skill-info">
+                <h3>Performance Optimization</h3>
+                <p>Advanced</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-indicator advanced"></div>
+              <div class="skill-info">
+                <h3>Memory Management</h3>
+                <p>Advanced</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-indicator advanced"></div>
+              <div class="skill-info">
+                <h3>Concurrency</h3>
+                <p>Advanced</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-indicator advanced"></div>
+              <div class="skill-info">
+                <h3>Linux Systems</h3>
+                <p>Advanced</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="experience-card">
+          <div class="card-header">
+            <div class="card-icon banking-icon">🏦</div>
+            <h2 class="experience-sub-title">Core Banking</h2>
+          </div>
+          <div class="skills-grid">
+            <div class="skill-item">
+              <div class="skill-indicator expert"></div>
+              <div class="skill-info">
+                <h3>Temenos Transact</h3>
+                <p>Expert</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-indicator expert"></div>
+              <div class="skill-info">
+                <h3>T24 Core Banking</h3>
+                <p>Expert</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-indicator expert"></div>
+              <div class="skill-info">
+                <h3>Banking Workflows</h3>
+                <p>Expert</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-indicator advanced"></div>
+              <div class="skill-info">
+                <h3>Financial Systems</h3>
+                <p>Advanced</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-indicator advanced"></div>
+              <div class="skill-info">
+                <h3>Business Analysis</h3>
+                <p>Advanced</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-indicator expert"></div>
+              <div class="skill-info">
+                <h3>Technical Consulting</h3>
+                <p>Expert</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="experience-card">
+          <div class="card-header">
+            <div class="card-icon general-icon">💡</div>
+            <h2 class="experience-sub-title">General Skills</h2>
+          </div>
+          <div class="skills-grid">
+            <div class="skill-item">
+              <div class="skill-indicator expert"></div>
+              <div class="skill-info">
+                <h3>Critical Thinking</h3>
+                <p>Expert</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-indicator expert"></div>
+              <div class="skill-info">
+                <h3>Team Work</h3>
+                <p>Expert</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-indicator expert"></div>
+              <div class="skill-info">
+                <h3>Communication</h3>
+                <p>Expert</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-indicator advanced"></div>
+              <div class="skill-info">
+                <h3>Leadership</h3>
+                <p>Advanced</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-indicator expert"></div>
+              <div class="skill-info">
+                <h3>Problem Solving</h3>
+                <p>Expert</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-indicator advanced"></div>
+              <div class="skill-info">
+                <h3>Project Management</h3>
+                <p>Advanced</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-indicator expert"></div>
+              <div class="skill-info">
+                <h3>Time Management</h3>
+                <p>Expert</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-indicator expert"></div>
+              <div class="skill-info">
+                <h3>Adaptability</h3>
+                <p>Expert</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fun Projects CTA -->
+    <div class="projects-cta">
+      <a href="#projects" class="fun-button">
+        <span class="fun-text">This is about to get interesting - </span>
+        <span class="cta-highlight">Let's view some of my projects</span>
+        <div class="fun-icon">🚀</div>
+      </a>
+    </div>
+
+    <img src="./assets/arrow.png" alt="Arrow icon" class="icon arrow" onclick="location.href='./#projects'" />
+  </section>
+  <section id="projects">
+    <p class="section__text__p1">Browse My Recent</p>
+    <h1 class="title">Projects</h1>
+
+    <!-- Project Filter Tabs -->
+    <div class="project-filters">
+      <button class="filter-btn active" data-filter="all">All Projects</button>
+      <button class="filter-btn" data-filter="mobile">📱 Mobile App</button>
+      <button class="filter-btn" data-filter="backend">⚙️ Backend</button>
+      <button class="filter-btn" data-filter="system">💻 System/Core</button>
+      <button class="filter-btn" data-filter="banking">🏦 Banking</button>
+    </div>
+
+    <!-- Projects Grid -->
+    <div class="projects-grid">
+
+      <!-- Mobile App Projects -->
+      <div class="project-card" data-category="mobile">
+        <div class="project-image">
+          <img src="./assets/ione.png" alt="Investment One Mobile App" />
+          <div class="project-overlay">
+            <div class="project-tech-stack">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Dart</span>
+              <span class="tech-tag">Firebase</span>
+              <span class="tech-tag">REST API</span>
+              <span class="tech-tag">Real-time Data</span>
+            </div>
+          </div>
+        </div>
+        <div class="project-content">
+          <div class="project-category">Financial Mobile App</div>
+          <h3 class="project-title">Investment One Mobile App</h3>
+          <p class="project-description">Comprehensive financial application for stock trading, fixed income
+            investments, treasury bills, and savings management with real-time market data.</p>
+          <div class="project-actions">
+            <a href="#" class="project-btn primary">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z" />
+              </svg>
+              View
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cliqbox Community App -->
+      <div class="project-card" data-category="mobile">
+        <div class="project-image">
+          <img src="./assets/cliqbox.webp" alt="Cliqbox Community Management App" />
+          <div class="project-overlay">
+            <div class="project-tech-stack">
+              <span class="tech-tag">React Native</span>
+              <span class="tech-tag">TypeScript</span>
+              <span class="tech-tag">Node.js</span>
+              <span class="tech-tag">Payment Integration</span>
+              <span class="tech-tag">Event Management</span>
+            </div>
+          </div>
+        </div>
+        <div class="project-content">
+          <div class="project-category">Community Mobile App</div>
+          <h3 class="project-title">Cliqbox</h3>
+          <p class="project-description">Community management platform for planning and organizing activities with
+            integrated payment collection, event scheduling, and member engagement features.</p>
+          <div class="project-actions">
+            <a href="#" class="project-btn primary">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z" />
+              </svg>
+              View
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 360Care Telemedicine App -->
+      <div class="project-card" data-category="mobile">
+        <div class="project-image">
+          <img src="./assets/360Care.png" alt="360Care Telemedicine App" />
+          <div class="project-overlay">
+            <div class="project-tech-stack">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Dart</span>
+              <span class="tech-tag">AI/ML</span>
+              <span class="tech-tag">Firebase</span>
+              <span class="tech-tag">Video Calling</span>
+              <span class="tech-tag">Push Notifications</span>
+            </div>
+          </div>
+        </div>
+        <div class="project-content">
+          <div class="project-category">Healthcare Mobile App</div>
+          <h3 class="project-title">360Care</h3>
+          <p class="project-description">Comprehensive telemedicine platform featuring AI symptom checker, pharmacy
+            locator, medication reminders, and seamless doctor consultations with video calling capabilities.</p>
+          <div class="project-actions">
+            <a href="#" class="project-btn primary">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z" />
+              </svg>
+              View
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Backend Projects -->
+      <div class="project-card" data-category="backend">
+        <div class="project-image">
+          <img src="./assets/java.jpg" alt="Real Time Supervision Information Systems" />
+          <div class="project-overlay">
+            <div class="project-tech-stack">
+              <span class="tech-tag">Java</span>
+              <span class="tech-tag">Spring Boot</span>
+              <span class="tech-tag">Relational DB</span>
+              <span class="tech-tag">REST API</span>
+              <span class="tech-tag">Real-time</span>
+            </div>
+          </div>
+        </div>
+        <div class="project-content">
+          <div class="project-category">Financial Systems</div>
+          <h3 class="project-title">Real Time Supervision Information Systems</h3>
+          <p class="project-description">Enterprise banking system built with Java Spring Boot for real-time transaction
+            reporting to central banks. Integrates with relational databases and third-party financial systems for
+            regulatory compliance.</p>
+          <div class="project-actions">
+            <a href="https://github.com/" target="_blank" class="project-btn primary">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z" />
+              </svg>
+              GitHub
+            </a>
+            <a href="#" class="project-btn secondary">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M8.5,13.5L11,16.5L14.5,12L19,18H5M21,19V5C21,3.89 20.1,3 19,3H5A2,2 0 0,0 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19Z" />
+              </svg>
+              Documentation
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 360Care Backend -->
+      <div class="project-card" data-category="backend">
+        <div class="project-image">
+          <img src="./assets/java.jpg" alt="360Care Backend System" />
+          <div class="project-overlay">
+            <div class="project-tech-stack">
+              <span class="tech-tag">Java</span>
+              <span class="tech-tag">Spring Boot</span>
+              <span class="tech-tag">Microservices</span>
+              <span class="tech-tag">WebSocket</span>
+              <span class="tech-tag">Push Notifications</span>
+            </div>
+          </div>
+        </div>
+        <div class="project-content">
+          <div class="project-category">Healthcare Backend</div>
+          <h3 class="project-title">360Care Backend</h3>
+          <p class="project-description">Comprehensive backend system for the 360Care telemedicine mobile app. Handles
+            complex queries, real-time patient monitoring, push notifications, and seamless integration with healthcare
+            providers.</p>
+          <div class="project-actions">
+            <a href="https://github.com/" target="_blank" class="project-btn primary">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z" />
+              </svg>
+              GitHub
+            </a>
+            <a href="#" class="project-btn secondary">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12,13H7V11H12V13M12,9H7V7H12V9M12,17H7V15H12V17M14,17V7H21V17H14Z" />
+              </svg>
+              API Docs
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- System Programming Projects -->
+      <div class="project-card" data-category="system">
+        <div class="project-image">
+          <img src="./assets/rust.jpg" alt="ETL Data Pipeline" />
+          <div class="project-overlay">
+            <div class="project-tech-stack">
+              <span class="tech-tag">Rust</span>
+              <span class="tech-tag">Apache Kafka</span>
+              <span class="tech-tag">PostgreSQL</span>
+              <span class="tech-tag">Snowflake</span>
+              <span class="tech-tag">APIs</span>
+            </div>
+          </div>
+        </div>
+        <div class="project-content">
+          <div class="project-category">Data Engineering</div>
+          <h3 class="project-title">ETL Data Ingestion Pipeline</h3>
+          <p class="project-description">High-performance data pipeline that extracts from multiple sources (APIs,
+            Kafka, databases), transforms data with custom logic, and loads into data warehouses like PostgreSQL and
+            Snowflake.</p>
+          <div class="project-actions">
+            <a href="https://github.com/" target="_blank" class="project-btn primary">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z" />
+              </svg>
+              GitHub
+            </a>
+            <a href="#" class="project-btn secondary">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M8.5,13.5L11,16.5L14.5,12L19,18H5M21,19V5C21,3.89 20.1,3 19,3H5A2,2 0 0,0 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19Z" />
+              </svg>
+              Documentation
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rust CI/CD Agent -->
+      <div class="project-card" data-category="system">
+        <div class="project-image">
+          <img src="./assets/rust.jpg" alt="Rust CI/CD Agent" />
+          <div class="project-overlay">
+            <div class="project-tech-stack">
+              <span class="tech-tag">Rust</span>
+              <span class="tech-tag">Docker</span>
+              <span class="tech-tag">CI/CD</span>
+              <span class="tech-tag">gRPC</span>
+              <span class="tech-tag">Kubernetes</span>
+            </div>
+          </div>
+        </div>
+        <div class="project-content">
+          <div class="project-category">DevOps Infrastructure</div>
+          <h3 class="project-title">Rust-based CI/CD Agent</h3>
+          <p class="project-description">Production-grade CI/CD runner similar to GitHub Actions or Jenkins agents.
+            Executes jobs in containers, reports logs in real-time, and scales across distributed infrastructure.</p>
+          <div class="project-actions">
+            <a href="https://github.com/" target="_blank" class="project-btn primary">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z" />
+              </svg>
+              GitHub
+            </a>
+            <a href="#" class="project-btn secondary">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z" />
+              </svg>
+              Live Demo
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIEM-lite Security System -->
+      <div class="project-card" data-category="system">
+        <div class="project-image">
+          <img src="./assets/rust.jpg" alt="SIEM Security System" />
+          <div class="project-overlay">
+            <div class="project-tech-stack">
+              <span class="tech-tag">Rust</span>
+              <span class="tech-tag">Elasticsearch</span>
+              <span class="tech-tag">Machine Learning</span>
+              <span class="tech-tag">Log Analysis</span>
+              <span class="tech-tag">OpenSearch</span>
+            </div>
+          </div>
+        </div>
+        <div class="project-content">
+          <div class="project-category">Security Infrastructure</div>
+          <h3 class="project-title">SIEM-lite Security System</h3>
+          <p class="project-description">Security Information & Event Management system that collects logs from multiple
+            sources, normalizes data, detects anomalies using ML, and provides real-time security monitoring.</p>
+          <div class="project-actions">
+            <a href="https://github.com/" target="_blank" class="project-btn primary">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z" />
+              </svg>
+              GitHub
+            </a>
+            <a href="#" class="project-btn secondary">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12,13H7V11H12V13M12,9H7V7H12V9M12,17H7V15H12V17M14,17V7H21V17H14Z" />
+              </svg>
+              Dashboard
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rust APM Agent -->
+      <div class="project-card" data-category="system">
+        <div class="project-image">
+          <img src="./assets/rust.jpg" alt="Rust APM Agent" />
+          <div class="project-overlay">
+            <div class="project-tech-stack">
+              <span class="tech-tag">Rust</span>
+              <span class="tech-tag">OpenTelemetry</span>
+              <span class="tech-tag">Tracing</span>
+              <span class="tech-tag">Metrics</span>
+              <span class="tech-tag">Performance</span>
+            </div>
+          </div>
+        </div>
+        <div class="project-content">
+          <div class="project-category">Observability</div>
+          <h3 class="project-title">Rust APM Agent</h3>
+          <p class="project-description">Application Performance Monitoring agent for Rust applications. Instruments
+            code to collect traces, errors, and metrics, similar to Datadog or New Relic agents, with minimal overhead.
+          </p>
+          <div class="project-actions">
+            <a href="https://github.com/" target="_blank" class="project-btn primary">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z" />
+              </svg>
+              GitHub
+            </a>
+            <a href="#" class="project-btn secondary">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M4,6H2V20A2,2 0 0,0 4,22H18V20H4V6M20,2H8A2,2 0 0,0 6,4V16A2,2 0 0,0 8,18H20A2,2 0 0,0 22,16V4A2,2 0 0,0 20,2M20,16H8V4H20V16Z" />
+              </svg>
+              Docs
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Banking Projects -->
+      <div class="project-card" data-category="banking">
+        <div class="project-image">
+          <img src="./assets/temenos.png" alt="Temenos Transact T24 Banking System" />
+          <div class="project-overlay">
+            <div class="project-tech-stack">
+              <span class="tech-tag">T24</span>
+              <span class="tech-tag">Temenos Transact</span>
+              <span class="tech-tag">TAFJ</span>
+              <span class="tech-tag">jBASE</span>
+              <span class="tech-tag">Core Banking</span>
+            </div>
+          </div>
+        </div>
+        <div class="project-content">
+          <div class="project-category">Core Banking System</div>
+          <h3 class="project-title">Temenos Transact (T24)</h3>
+          <p class="project-description">Enterprise core banking solution implementation with custom workflows,
+            financial products configuration, and comprehensive banking operations management for digital
+            transformation.</p>
+          <div class="project-actions">
+            <a href="#" class="project-btn primary">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M8.5,13.5L11,16.5L14.5,12L19,18H5M21,19V5C21,3.89 20.1,3 19,3H5A2,2 0 0,0 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19Z" />
+              </svg>
+              Case Study
+            </a>
+            <a href="#contact" class="project-btn secondary">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M20,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6C22,4.89 21.1,4 20,4M20,8L12,13L4,8V6L12,11L20,6V8Z" />
+              </svg>
+              Discuss
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Peace Paradise Backend -->
+      <div class="project-card" data-category="backend">
+        <div class="project-image">
+          <img src="./assets/java.jpg" alt="Peace Paradise Healthcare Backend" />
+          <div class="project-overlay">
+            <div class="project-tech-stack">
+              <span class="tech-tag">Java</span>
+              <span class="tech-tag">Spring Boot</span>
+              <span class="tech-tag">Healthcare</span>
+              <span class="tech-tag">Scheduling</span>
+              <span class="tech-tag">REST API</span>
+            </div>
+          </div>
+        </div>
+        <div class="project-content">
+          <div class="project-category">Healthcare Operations</div>
+          <h3 class="project-title">Peace Paradise</h3>
+          <p class="project-description">Robust backend system for the Peace Paradise mobile app, managing complex shift
+            operations for healthcare facilities and healthcare workers with automated scheduling and workforce
+            management.</p>
+          <div class="project-actions">
+            <a href="https://github.com/" target="_blank" class="project-btn primary">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z" />
+              </svg>
+              GitHub
+            </a>
+            <a href="#" class="project-btn secondary">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M9,12L11,14L15,10M20,6L9,17L4,12" />
+              </svg>
+              Features
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <img src="./assets/arrow.png" alt="Arrow icon" class="icon arrow" onclick="location.href='./#contact'" />
+  </section>
+  <section id="contact">
+    <p class="section__text__p1">Get in Touch</p>
+    <h1 class="title">Contact Me</h1>
+    <div class="contact-content">
+      <div class="contact-intro">
+        <p>Ready to bring your next project to life? Let's connect and discuss how I can help you achieve your goals.
+        </p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-icon-wrapper email-wrapper">
+            <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M20,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6C22,4.89 21.1,4 20,4M20,8L12,13L4,8V6L12,11L20,6V8Z" />
+            </svg>
+          </div>
+          <h3>Email</h3>
+          <p>Send me a message</p>
+          <a href="mailto:mubarakhammed00@gmail.com" class="contact-link">mubarakhammed00@gmail.com</a>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon-wrapper linkedin-wrapper">
+            <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M19,3A2,2 0 0,1 21,5V19A2,2 0 0,1 19,21H5A2,2 0 0,1 3,19V5A2,2 0 0,1 5,3H19M18.5,18.5V13.2A3.26,3.26 0 0,0 15.24,9.94C14.39,9.94 13.4,10.46 12.92,11.24V10.13H10.13V18.5H12.92V13.57C12.92,12.8 13.54,12.17 14.31,12.17A1.4,1.4 0 0,1 15.71,13.57V18.5H18.5M6.88,8.56A1.68,1.68 0 0,0 8.56,6.88C8.56,5.95 7.81,5.19 6.88,5.19A1.69,1.69 0 0,0 5.19,6.88C5.19,7.81 5.95,8.56 6.88,8.56M8.27,18.5V10.13H5.5V18.5H8.27Z" />
+            </svg>
+          </div>
+          <h3>LinkedIn</h3>
+          <p>Connect professionally</p>
+          <a href="https://www.linkedin.com/in/mubarak-h-a70aa517b/" target="_blank" class="contact-link">View
+            Profile</a>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon-wrapper phone-wrapper">
+            <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z" />
+            </svg>
+          </div>
+          <h3>Phone</h3>
+          <p>Call or text me</p>
+          <div class="phone-numbers">
+            <a href="tel:+2347082136463" class="contact-link">+234 708 213 6463</a>
+            <a href="https://wa.me/2347070762714" target="_blank" class="contact-link whatsapp-link">
+              <svg class="whatsapp-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M17.472,14.382C17.145,14.218 15.623,13.47 15.333,13.355C15.042,13.24 14.833,13.182 14.623,13.509C14.414,13.836 13.854,14.532 13.681,14.741C13.508,14.95 13.335,14.976 13.008,14.812C11.636,14.151 10.636,13.305 9.636,11.808C9.362,11.36 9.91,11.386 10.422,10.38C10.512,10.17 10.467,9.985 10.385,9.821C10.303,9.657 9.731,8.135 9.478,7.481C9.231,6.845 8.978,6.926 8.786,6.917C8.605,6.908 8.396,6.908 8.187,6.908C7.978,6.908 7.651,6.99 7.36,7.317C7.069,7.644 6.258,8.392 6.258,9.914C6.258,11.436 7.398,12.914 7.562,13.123C7.726,13.332 9.73,16.471 12.785,17.847C15.841,19.222 15.841,18.717 16.663,18.654C17.485,18.591 18.786,17.905 19.039,17.182C19.292,16.459 19.292,15.84 19.21,15.676C19.128,15.512 18.919,15.43 18.592,15.266C18.265,15.102 16.743,14.354 16.452,14.239C16.161,14.124 15.952,14.066 15.742,14.393C15.533,14.72 14.973,15.416 14.8,15.625C14.627,15.834 14.454,15.86 14.127,15.696C13.8,15.532 12.891,15.225 11.855,14.288C11.042,13.561 10.489,12.67 10.316,12.343C10.143,12.016 10.293,11.856 10.457,11.692C10.603,11.546 10.784,11.313 10.948,11.14C11.112,10.967 11.168,10.843 11.283,10.634C11.398,10.425 11.34,10.252 11.258,10.088C11.176,9.924 10.608,8.402 10.355,7.748C10.108,7.112 9.855,7.193 9.663,7.184C9.482,7.175 9.273,7.175 9.064,7.175C8.855,7.175 8.528,7.257 8.237,7.584C7.946,7.911 7.135,8.659 7.135,10.181C7.135,11.703 8.275,13.181 8.439,13.39C8.603,13.599 10.607,16.738 13.662,18.114C16.717,19.49 16.717,18.985 17.539,18.922C18.361,18.859 19.662,18.173 19.915,17.45C20.168,16.727 20.168,16.108 20.086,15.944C20.004,15.78 19.795,15.698 19.468,15.534C19.141,15.37 17.619,14.622 17.328,14.507C17.037,14.392 16.828,14.334 16.618,14.661C16.409,14.988 15.849,15.684 15.676,15.893C15.503,16.102 15.33,16.128 15.003,15.964C14.676,15.8 13.767,15.493 12.731,14.556C11.918,13.829 11.365,12.938 11.192,12.611C11.019,12.284 11.169,12.124 11.333,11.96C11.479,11.814 11.66,11.581 11.824,11.408C11.988,11.235 12.044,11.111 12.159,10.902C12.274,10.693 12.216,10.52 12.134,10.356C12.052,10.192 11.484,8.67 11.231,8.016C10.984,7.38 10.731,7.461 10.539,7.452C10.358,7.443 10.149,7.443 9.94,7.443C9.731,7.443 9.404,7.525 9.113,7.852C8.822,8.179 8.011,8.927 8.011,10.449C8.011,11.971 9.151,13.449 9.315,13.658C9.479,13.867 11.483,17.006 14.538,18.382C17.593,19.758 17.593,19.253 18.415,19.19C19.237,19.127 20.538,18.441 20.791,17.718C21.044,16.995 21.044,16.376 20.962,16.212C20.88,16.048 20.671,15.966 20.344,15.802Z" />
+              </svg>
+              WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon-wrapper location-wrapper">
+            <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5M12,2A7,7 0 0,0 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9A7,7 0 0,0 12,2Z" />
+            </svg>
+          </div>
+          <h3>Location</h3>
+          <p>Based in</p>
+          <span class="contact-link location-text">Lagos, Nigeria</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <nav>
+      <div class="nav-links-container">
+        <ul class="nav-links">
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+    <p>Copyright &#169; 2023 Mubarak Hammed. All Rights Reserved.</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+
+</html>
